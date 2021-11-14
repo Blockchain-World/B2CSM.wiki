@@ -144,3 +144,10 @@ mv ./orderingnode_material/config/keys/xx_sk ./orderingnode_material/config/keys
 adminPrivateKey: /crypto-config/peerOrganizations/ent1.b2csm/users/Admin@ent1.b2csm/msp/keystore/"------BEGIN PRIVATE KEY-------\nMI.....-------END PRIVATE KEY--------"
 signCert: src/main/resources/fabric/b2csm/crypto-config/peerOrganizations/ent1.b2csm/users/Admin@ent1.b2csm/msp/signcerts/Admin@ent1.b2csm-cert.pem
 ```
+
+## Scale to more nodes (tolerating more faulty nodes)
+- Configure the `crypto-config.yaml` to enable various configuration, i.e., multiple enterprises/organizations, or more orderers, peers
+- restart from the priori step 3 to run the whole b2cssm network
+
+## Run the B2CSM network
+> this is elaborated in the `README.md` page
