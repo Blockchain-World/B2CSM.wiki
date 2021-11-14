@@ -90,8 +90,8 @@ system.bft = true
 ```
 
 3.9 place the private key for the frontend and ordering node, as well as certificates for both ordering nodes and frontends at `<type>_material/config/keys`. Rename each certificate generated with crptogen to `cert<ID>.pem`, and the private key to `keystore.pem`
-# For certs:
 ```
+# For certs:
 #!/bin/bash
 ## ordering nodes
 cp crypto-config/ordererOrganizations/orderer.b2csm/orderers/0.orderer.b2csm/msp/signcerts/0.orderer.b2csm-cert.pem ./orderingnode_material/config/keys/
