@@ -56,3 +56,59 @@ sudo mkdir orderingnode_material
 sudo mkdir peer_material
 ```
 > No need if exist
+
+3.5 copy config directory to each material directory
+> config directory location: (in https://github.com/bft-smart/fabric-orderingservice.git)  
+
+3.6 edit `config/hosts.config` file with the IDs, IP address, and ports of each host running an ordering node. E.g.,
+```
+0 0.orderer.b2csm 11000
+1 1.orderer.b2csm 11000
+2 2.orderer.b2csm 11000
+3 3.orderer.b2csm 11000
+```
+
+3.7 edit the GENESIS and MSPID parameters at the `<type>_material/config/node.config` file. GENESIS should be the path to the genesis block within the container. MSPID should be set to `OrderingNodes` at the ordering nodes, and `Frontends` at the frontends.
+```
+# In orderingnode_material:
+GENESIS=/bft-config/channel-artifacts/genesis.block
+MSPID=OrderingNodes
+# In frontend_material:
+GENESIS=/bft-config/channel-artifacts/genesis.block
+MSPID=Frontends
+# the RECEIVERS parameter should be correspond to Orderer->Addresses parameter in the configtx.yaml file
+RECEIVERS=1000,2000
+```
+
+3.8 edit in `orderingnode_material/config/system.config` file
+```
+system.communication.defaultkeys = false
+system.servers.num = 4
+system.servers.f = 1
+system.initial.view = 0,1,2,3
+system.bft = true
+```
+
+3.9 place the private key for the frontend and ordering node, as well as certificates for both ordering nodes and frontends at `<type>_material/config/keys`. Rename each certificate generated with crptogen to `cert<ID>.pem`, and the private key to `keystore.pem`
+# For certs:
+```
+#!/bin/bash
+## ordering nodes
+cp crypto-config/ordererOrganizations/orderer.b2csm/orderers/0.orderer.b2csm/msp/signcerts/0.orderer.b2csm-cert.pem ./orderingnode_material/config/keys/
+cp crypto-config/ordererOrganizations/orderer.b2csm/orderers/1.orderer.b2csm/msp/signcerts/1.orderer.b2csm-cert.pem ./orderingnode_material/config/keys/
+cp crypto-config/ordererOrganizations/orderer.b2csm/orderers/2.orderer.b2csm/msp/signcerts/2.orderer.b2csm-cert.pem ./orderingnode_material/config/keys/
+cp crypto-config/ordererOrganizations/orderer.b2csm/orderers/3.orderer.b2csm/msp/signcerts/3.orderer.b2csm-cert.pem ./orderingnode_material/config/keys/
+mv orderingnode_material/config/keys/0.orderer.b2csm-cert.pem orderingnode_material/config/keys/cert0.pem
+mv orderingnode_material/config/keys/1.orderer.b2csm-cert.pem orderingnode_material/config/keys/cert1.pem
+mv orderingnode_material/config/keys/2.orderer.b2csm-cert.pem orderingnode_material/config/keys/cert2.pem
+mv orderingnode_material/config/keys/3.orderer.b2csm-cert.pem orderingnode_material/config/keys/cert3.pem
+## frontends
+cp crypto-config/ordererOrganizations/frontend.b2csm/orderers/1000.frontend.b2csm/msp/signcerts/1000.frontend.b2csm-cert.pem orderingnode_material/config/keys/
+cp crypto-config/ordererOrganizations/frontend.b2csm/orderers/2000.frontend.b2csm/msp/signcerts/2000.frontend.b2csm-cert.pem orderingnode_material/config/keys/
+cp crypto-config/ordererOrganizations/frontend.b2csm/orderers/3000.frontend.b2csm/msp/signcerts/3000.frontend.b2csm-cert.pem orderingnode_material/config/keys/
+mv orderingnode_material/config/keys/1000.frontend.b2csm-cert.pem orderingnode_material/config/keys/cert1000.pem
+mv orderingnode_material/config/keys/2000.frontend.b2csm-cert.pem orderingnode_material/config/keys/cert2000.pem
+mv orderingnode_material/config/keys/3000.frontend.b2csm-cert.pem orderingnode_material/config/keys/cert3000.pem
+## private key, it should be operated on each node, so the private key is corresponding to each public key on each node
+```
+
