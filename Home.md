@@ -145,9 +145,9 @@ adminPrivateKey: /crypto-config/peerOrganizations/ent1.b2csm/users/Admin@ent1.b2
 signCert: src/main/resources/fabric/b2csm/crypto-config/peerOrganizations/ent1.b2csm/users/Admin@ent1.b2csm/msp/signcerts/Admin@ent1.b2csm-cert.pem
 ```
 
-## Scale to more nodes (tolerating more faulty nodes)
+## 4. Scale to more nodes (tolerating more faulty nodes)
 - Configure the `crypto-config.yaml` to enable various configuration, i.e., multiple enterprises/organizations, or more orderers, peers
 - restart from the priori step 3 to run the whole b2cssm network
 
-## Run the B2CSM network
+## 5. Run the B2CSM network
 > this is elaborated in the `README.md` page
