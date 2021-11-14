@@ -112,3 +112,32 @@ mv orderingnode_material/config/keys/3000.frontend.b2csm-cert.pem orderingnode_m
 ## private key, it should be operated on each node, so the private key is corresponding to each public key on each node
 ```
 
+3.10 scp all these configurations (i.e., the whole directory) to all other peer nodes
+```
+scp -r $(pwd) username@peer-ip-address:/tmp/
+```
+
+3.11 on each node (including orders and frontends): private key should be renamed on each node corresponding to its public key
+# for example, for 0.orderer.b2csm:
+```
+cp crypto-config/ordererOrganizations/orderer.b2csm/orderers/0.orderer.b2csm/msp/keystore/xx_sk ./orderingnode_material/config/keys/  
+mv ./orderingnode_material/config/keys/xx_sk ./orderingnode_material/config/keys/keystore.pem
+```
+
+> # Note: two main different configuration between ordering nodes and frontends:  
+> (1) MSPID: `OrdererMSP` ("MSP OrderingNodes is unknown", must match with the MSP ID (not name) in `configtx.yaml`) vs. `Frontends`  
+> (2) keystore.pem
+> For ordering_materials: crypto-config/ordererOrganizations/orderer.b2csm/orderers/0.orderer.b2csm/msp/keystore/xx_sk  
+> For frontend_material: /crypto-config/ordererOrganizations/frontend.b2csm/orderers/1000.frontend.b2csm/msp/keystore/xx_sk  
+> For peer_material: /crypto-config/peerOrganizations/ent1.b2csm/peers/0.peer.ent1.b2csm/msp/keystore/xx_sk  
+
+> For CA (ent1ca.sh):
+```
+/crypto-config/peerOrganizations/ent1.b2csm/ca/xx_sk
+```
+
+> For `network-config.json`:
+```
+adminPrivateKey: /crypto-config/peerOrganizations/ent1.b2csm/users/Admin@ent1.b2csm/msp/keystore/"------BEGIN PRIVATE KEY-------\nMI.....-------END PRIVATE KEY--------"
+signCert: src/main/resources/fabric/b2csm/crypto-config/peerOrganizations/ent1.b2csm/users/Admin@ent1.b2csm/msp/signcerts/Admin@ent1.b2csm-cert.pem
+```
