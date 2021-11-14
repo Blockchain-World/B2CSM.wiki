@@ -43,8 +43,16 @@ cryptogen generate --config=./crypto-config.yaml
 export FABRIC_CFG_PATH=$PWD  
 configtxgen -profile B2CSMGenesis -outputBlock ./channel-artifacts/genesis.block
 ```
-> 2019-06-02 18:13:59.756 UTC [msp] getMspConfig -> INFO 002 Loading NodeOUs
-> 2019-06-02 18:13:59.756 UTC [msp] getMspConfig -> INFO 003 Loading NodeOUs
-> 2019-06-02 18:13:59.756 UTC [common/tools/configtxgen] doOutputBlock -> INFO 004 Generating genesis block
-> 2019-06-02 18:13:59.757 UTC [common/tools/configtxgen] doOutputBlock -> INFO 005 Writing genesis block
+> 2019-06-02 18:13:59.756 UTC [msp] getMspConfig -> INFO 002 Loading NodeOUs  
+> 2019-06-02 18:13:59.756 UTC [msp] getMspConfig -> INFO 003 Loading NodeOUs  
+> 2019-06-02 18:13:59.756 UTC [common/tools/configtxgen] doOutputBlock -> INFO 004 Generating genesis block  
+> 2019-06-02 18:13:59.757 UTC [common/tools/configtxgen] doOutputBlock -> INFO 005 Writing genesis block  
 
+3.4 create materials directory for different roles
+```
+sudo mkdir cli_material
+sudo mkdir frontend_material
+sudo mkdir orderingnode_material
+sudo mkdir peer_material
+```
+> No need if exist
